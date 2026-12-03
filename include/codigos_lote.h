@@ -51,3 +51,95 @@
 //     // Si no hay guion, find devuelve std::string::npos.
 //
 // ---------- Escribe aqui tus funciones ----------
+// Genera el codigo de un lote usando su fila y columna.
+inline std::string generarCodigoLote(
+    const Estacionamiento& est,
+    int fila,
+    int columna
+) {
+    // Verificar que la fila y columna sean validas.
+    if (fila < 0 || fila >= NUM_TIPOS ||
+        columna < 0 || columna >= MAX_CAJONES) {
+        return "";
+    }
+
+    // Verificar que la columna pertenezca a la capacidad del tipo.
+    if (columna >= est.tipos[fila].capacidad) {
+        return "";
+    }
+
+    // Obtener el nombre del tipo.
+    std::string nombre = est.tipos[fila].nombre;
+
+    // Generar el numero del cajon con dos digitos.
+    std::string numero = std::to_string(columna + 1);
+
+    if (numero.size() < 2) {
+        numero = "0" + numero;
+    }
+
+    return aMayusculas(nombre) + "-" + numero;
+}
+
+
+// Convierte un codigo de lote en un apuntador a su cajon.
+inline Cajon* buscarCajonPorCodigo(
+    Estacionamiento& est,
+    const std::string& codigo
+) {
+    // Convertir el codigo a mayusculas.
+    std::string texto = aMayusculas(codigo);
+
+    // Buscar el guion separador.
+    std::size_t guion = texto.find('-');
+
+    // Verificar que exista el guion.
+    if (guion == std::string::npos) {
+        return nullptr;
+    }
+
+    // Separar el nombre y el numero.
+    std::string nombre = texto.substr(0, guion);
+    std::string numeroTexto = texto.substr(guion + 1);
+
+    // Verificar que las partes no esten vacias.
+    if (nombre.empty() || numeroTexto.size() != 2) {
+        return nullptr;
+    }
+
+    // Verificar que el numero tenga solamente digitos.
+    for (char c : numeroTexto) {
+        if (!std::isdigit(static_cast<unsigned char>(c))) {
+            return nullptr;
+        }
+    }
+
+    // Convertir el numero a entero.
+    int numero = std::stoi(numeroTexto);
+
+    // El numero debe comenzar en 01.
+    if (numero < 1) {
+        return nullptr;
+    }
+
+    // Buscar el tipo en el catalogo.
+    TipoVehiculo* tipo = buscarTipo(est, nombre);
+
+    if (tipo == nullptr) {
+        return nullptr;
+    }
+
+    // Obtener la fila del tipo.
+    int fila = static_cast<int>(tipo - est.tipos);
+
+    // Verificar que el numero no supere la capacidad.
+    if (numero > tipo->capacidad || numero > MAX_CAJONES) {
+        return nullptr;
+    }
+
+    // Convertir el numero a columna.
+    int columna = numero - 1;
+
+    // Devolver el apuntador al cajon.
+    return &est.cajones[fila][columna];
+}
