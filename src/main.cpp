@@ -27,11 +27,24 @@ int main() {
     Estacionamiento est;
 
     // TODO: llenen el catalogo con la funcion del modulo 1.
-
+    inicializarCatalogo(est);
     // CONEXION 0, al iniciar, antes del menu (equipo 1, validar el
     //             catalogo). Si el catalogo no es valido, el programa
     //             termina sin mostrar el menu.
+    bool catalogoValido = true;
 
+for (int i = 0; i < NUM_TIPOS; i++) {
+    if (est.tipos[i].nombre.empty() ||
+        est.tipos[i].capacidad <= 0 ||
+        est.tipos[i].capacidad > MAX_CAJONES) {
+        catalogoValido = false;
+    }
+}
+
+if (!catalogoValido) {
+    std::cout << "Error: el catalogo no es valido.\n";
+    return 1;
+}
     // TODO: menu que se repite hasta elegir "Salir".
     //       Una opcion que no existe se rechaza con un mensaje.
     //
