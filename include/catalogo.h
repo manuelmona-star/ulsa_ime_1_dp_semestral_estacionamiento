@@ -47,3 +47,34 @@
 // mismo arreglo da cuantos elementos hay entre ellos.
 //
 // ---------- Escribe aqui tus funciones ----------
+// Inicializa el catalogo del estacionamiento.
+inline void inicializarCatalogo(Estacionamiento& est) {
+    for (int i = 0; i < NUM_TIPOS; i++) {
+        est.tipos[i] = CATALOGO_INICIAL[i];
+    }
+}
+
+// Busca un tipo de vehiculo por nombre.
+inline TipoVehiculo* buscarTipo(
+    Estacionamiento& est,
+    const std::string& nombre
+) {
+    std::string nombreBuscado = aMayusculas(nombre);
+
+    for (int i = 0; i < NUM_TIPOS; i++) {
+        if (aMayusculas(est.tipos[i].nombre) == nombreBuscado) {
+            return &est.tipos[i];
+        }
+    }
+
+    return nullptr;
+}
+
+// Muestra los tipos de vehiculos disponibles.
+inline void mostrarTiposValidos(const Estacionamiento& est) {
+    std::cout << "\nTipos de vehiculos validos:\n";
+
+    for (int i = 0; i < NUM_TIPOS; i++) {
+        std::cout << "- " << est.tipos[i].nombre << "\n";
+    }
+}
