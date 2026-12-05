@@ -55,3 +55,80 @@
 //     }
 //
 // ---------- Escribe aqui tus funciones ----------
+
+// Busca el primer cajon libre de una zona, de izquierda a derecha.
+// Solo recorre hasta la capacidad del tipo: las columnas que sobran
+// hasta MAX_CAJONES no existen en esa zona.
+//
+// Recibe: el estacionamiento (por referencia, porque devuelve un
+//         apuntador a uno de sus cajones) y la fila del tipo (por valor).
+// Devuelve: apuntador al primer cajon libre, o nullptr si la zona esta llena.
+inline Cajon* buscarCajonLibre(Estacionamiento& est, int fila) {
+    int capacidad = est.tipos[fila].capacidad;
+
+    for (int columna = 0; columna < capacidad; columna++) {
+        if (!est.cajones[fila][columna].ocupado) {
+            return &est.cajones[fila][columna];
+        }
+    }
+
+    return nullptr;
+}
+
+// Ocupa un cajon a traves de su apuntador y guarda su codigo de lote.
+// Como recibe un apuntador, modifica el cajon de la matriz, no una copia.
+//
+// Recibe: apuntador al cajon y el codigo del lote (por referencia constante).
+// Devuelve: nada.
+inline void ocuparCajon(Cajon* cajon, const std::string& codigo) {
+    cajon->ocupado = true;
+    cajon->codigoLote = codigo;
+}
+
+// Muestra la confirmacion de la entrada con el formato de la seccion 2.6.
+//
+// Recibe: el tipo (apuntador constante, solo se lee) y el cajon ocupado.
+// Devuelve: nada.
+inline void mostrarEntradaRegistrada(const TipoVehiculo* tipo,
+                                     const Cajon* cajon) {
+    std::cout << "Entrada registrada.\n";
+    std::cout << "Tipo: " << tipo->nombre << "\n";
+    std::cout << "Codigo del lote: " << cajon->codigoLote << "\n";
+}
+
+// Registra la entrada de un vehiculo:
+//   1. Pide el tipo y lo busca en el catalogo (modulo 1).
+//   2. Busca el primer cajon libre de su zona.
+//   3. Ocupa el cajon con el codigo que arma el modulo 4.
+//
+// Recibe: el estacionamiento por referencia, porque lo modifica.
+// Devuelve: apuntador al cajon ocupado, o nullptr si la entrada se rechazo.
+inline Cajon* registrarEntrada(Estacionamiento& est) {
+    std::string nombre = leerCadena("Tipo de vehiculo: ");
+
+    // Rechazo 1: el tipo no existe en el catalogo.
+    TipoVehiculo* tipo = buscarTipo(est, nombre);
+    if (tipo == nullptr) {
+        std::cout << "Entrada rechazada: el tipo " << aMayusculas(nombre)
+                  << " no existe.\n";
+        mostrarTiposValidos(est);
+        return nullptr;
+    }
+
+    // Rechazo 2: la zona de ese tipo esta llena.
+    int fila = obtenerFila(est, tipo);
+    Cajon* cajon = buscarCajonLibre(est, fila);
+    if (cajon == nullptr) {
+        std::cout << "Entrada rechazada: la zona " << tipo->nombre
+                  << " esta llena.\n";
+        return nullptr;
+    }
+
+    // La columna se obtiene restando el inicio de la fila al apuntador.
+    int columna = static_cast<int>(cajon - est.cajones[fila]);
+
+    ocuparCajon(cajon, generarCodigoLote(est, fila, columna));
+    mostrarEntradaRegistrada(tipo, cajon);
+
+    return cajon;
+}
