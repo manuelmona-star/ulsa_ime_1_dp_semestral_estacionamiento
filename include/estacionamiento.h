@@ -43,7 +43,6 @@ struct TipoVehiculo {
 struct Cajon {
     bool ocupado = false;
     std::string codigoLote;
-};
 
     // PISTA: mientras un vehiculo esta dentro, ¿que necesitas recordar de el?
     // PISTA: si una funcion recibe un apuntador a un Cajon, ¿como sabra
