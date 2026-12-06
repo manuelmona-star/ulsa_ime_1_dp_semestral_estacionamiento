@@ -62,3 +62,12 @@ void atenderSalida(Estacionamiento& est) {
 void terminarPrograma(const Estacionamiento& est) {
     mostrarResumenEstancias(est);
     std::cout << "Fin del programa.\n";
+}
+
+void atenderEntrada(Estacionamiento& est) {
+    Cajon* cajon = registrarEntrada(est);
+    if (cajon != nullptr) {
+        // CONEXION 1: despues de una entrada aceptada (modulo 6).
+        registrarHoraEntrada(cajon);
+    }
+}
