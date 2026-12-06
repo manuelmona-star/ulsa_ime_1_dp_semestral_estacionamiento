@@ -16,77 +16,79 @@
 #include <iomanip>
 #include <string>
 #include <ctime>
-
 #include "utilerias.h"
 #include "estacionamiento.h"
 
-// ---------- Equipos 1 y 2: el cambio en estacionamiento.h ----------
-//
-// Agregar MOTO (equipo 1) o ampliar las zonas (equipo 2) se hace solo en
-// estacionamiento.h. ¿Que lineas cambian? Si tuvieron que tocar un
-// modulo, el programa no estaba bien generalizado.
+// Formatea una hora (time_t) como texto HH:MM:SS en hora local.
+inline std::string formatearHora(time_t hora) {
+    char texto[TAM_TEXTO_HORA];
+    tm* fecha = localtime(&hora);
+    strftime(texto, sizeof(texto), "%H:%M:%S", fecha);
+    return std::string(texto);
+}
 
-// ---------- Equipo 1: validar el catalogo al iniciar ----------
-//
-// 1. ¿Que errores puede tener un catalogo escrito a mano? Revisa la
-//    lista de la seccion 2.5 de PROYECTO.md.
-// 2. Para encontrar nombres repetidos, ¿con que comparas cada tipo?
-//    ¿Por que necesitas dos ciclos, uno dentro del otro?
-// 3. ¿Como revisas que un nombre solo tenga letras mayusculas?
-//    Revisa isupper de <cctype>.
-// 4. Si hay varios errores, ¿como los muestras todos y no solo el
-//    primero?
-// 5. ¿Que devuelve tu funcion para que main.cpp sepa si debe terminar?
-// 6. El nombre de un arreglo se comporta como un apuntador a su primer
-//    elemento. ¿Como recibes el catalogo por apuntador?
-//
-//     void mostrar(const TipoVehiculo* tipos, int cantidad);
+// CONEXION 1: tras aceptar una entrada, guarda y muestra su hora.
+// Recibe un apuntador al cajon ocupado.
+inline void registrarHoraEntrada(Cajon* cajon) {
+    cajon->horaEntrada = time(nullptr);
+    std::cout << "Hora de entrada: " << formatearHora(cajon->horaEntrada)
+              << "\n";
+}
 
-// ---------- Equipo 2: alerta y resumen de saturacion ----------
-//
-// 1. Despues de una entrada, ¿como sabes si la zona quedo llena?
-//    ¿Cuentas los cajones ocupados o guardas un contador?
-// 2. ¿Donde guardas cuantas veces se lleno cada zona? ¿A que registro
-//    le pertenece ese dato?
-// 3. Segun la seccion 2.5, cada entrada que deja la zona llena cuenta
-//    una vez. ¿Donde haces la revision para que cuente bien?
-// 4. Para la recomendacion, ¿como separas los nombres con coma sin dejar
-//    una coma al final?
+// Acumula una estancia; en empates conserva la primera estancia mas larga.
+// Recibe el estacionamiento, el cajon y la duracion en segundos.
+inline void acumularEstancia(Estacionamiento& est, const Cajon* cajon,
+                             double segundos) {
+    if (est.salidasRegistradas == 0 || segundos > est.estanciaMasLarga) {
+        est.estanciaMasLarga = segundos;
+        est.loteEstanciaMasLarga = cajon->codigoLote;
+    }
 
-// ---------- Equipo 3: tiempo de estancia ----------
-//
-// 1. ¿En que momento se toma la hora de entrada y donde se guarda?
-//    Revisa las pistas del Cajon en estacionamiento.h.
-// 2. Si tu funcion recibe un Cajon*, ¿puede guardar la hora en el cajon
-//    de la matriz?
-// 3. Al salir, ¿la hora de entrada sigue guardada en el cajon?
-// 4. Para el resumen, ¿que datos necesitas acumular durante toda la
-//    ejecucion? ¿A que registro le pertenecen?
-// 5. Para la estancia mas larga, ¿que guardas ademas de los segundos?
-// 6. ¿Que pasa con el promedio si no hubo salidas?
-//
-// Ejemplo de <ctime>:
-//
-//     time_t entrada = time(nullptr);              // hora actual
-//     time_t salida = time(nullptr);
-//     double segundos = difftime(salida, entrada); // segundos entre ambas
-//
-//     char texto[9];                               // "HH:MM:SS" + fin de texto
-//     tm* hora = localtime(&entrada);              // apuntador a la hora
-//     strftime(texto, sizeof(texto), "%H:%M:%S", hora);
+    est.salidasRegistradas++;
+    est.totalSegundos += segundos;
+}
 
-// ---------- Equipo 4: ticket de salida ----------
-//
-// 1. ¿Donde guardas la tarifa de cada tipo? Revisa las pistas del
-//    TipoVehiculo y el CATALOGO_INICIAL.
-// 2. El folio nunca se repite. ¿A que registro le pertenece?
-// 3. Con un apuntador al cajon que salio, ¿como sabes su tipo y su lote?
-// 4. Para el resumen, ¿que datos acumulas con cada ticket y a que
-//    registro le pertenecen?
-// 5. ¿Como imprimes el folio con 4 digitos (0001)? Revisa setw y setfill:
-//
-//     std::cout << std::setfill('0') << std::setw(4) << folio
-//               << std::setfill(' ');   // regresa el relleno a espacios
+// CONEXION 2: tras aceptar una salida, muestra las horas y la duracion,
+// y acumula la estancia. El modulo 3 conserva la hora de entrada.
+// Recibe el estacionamiento y un apuntador al cajon liberado.
+inline void registrarHoraSalida(Estacionamiento& est, Cajon* cajon) {
+    cajon->horaSalida = time(nullptr);
+    double segundos = difftime(cajon->horaSalida, cajon->horaEntrada);
+
+    std::cout << "Hora de entrada: " << formatearHora(cajon->horaEntrada)
+              << "\n";
+    std::cout << "Hora de salida: " << formatearHora(cajon->horaSalida)
+              << "\n";
+    std::cout << "Tiempo en el estacionamiento: "
+              << static_cast<long>(segundos) << " segundos\n";
+
+    acumularEstancia(est, cajon, segundos);
+}
+
+// CONEXION 3: al salir, muestra el resumen y evita dividir entre cero
+// cuando no hay salidas. Solo consulta el estacionamiento.
+inline void mostrarResumenEstancias(const Estacionamiento& est) {
+    std::cout << "--- RESUMEN DE ESTANCIAS ---\n";
+
+    if (est.salidasRegistradas == 0) {
+        std::cout << "No hubo salidas registradas.\n";
+        return;
+    }
+
+    double promedio = est.totalSegundos / est.salidasRegistradas;
+
+    std::cout << "Salidas registradas: " << est.salidasRegistradas << "\n";
+    std::cout << "Estancia mas larga: "
+              << static_cast<long>(est.estanciaMasLarga) << " segundos ("
+              << est.loteEstanciaMasLarga << ")\n";
+
+    // Conserva y restaura la precision de salida.
+    std::streamsize precisionAnterior = std::cout.precision();
+    std::cout << "Estancia promedio: " << std::fixed << std::setprecision(1)
+              << promedio << " segundos\n";
+    std::cout.unsetf(std::ios::fixed);
+    std::cout.precision(precisionAnterior);
+}
 
 // ---------- Equipo 5: reporte de ocupacion ----------
 //
