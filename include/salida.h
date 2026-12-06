@@ -72,3 +72,9 @@ inline Cajon* registrarSalida(Estacionamiento& est) {
         return nullptr;
     }
 
+    if (!cajon->ocupado) {
+        std::cout << "Salida rechazada: el lote " << aMayusculas(codigo)
+                  << " esta libre.\n";
+        return nullptr;
+    }
+
