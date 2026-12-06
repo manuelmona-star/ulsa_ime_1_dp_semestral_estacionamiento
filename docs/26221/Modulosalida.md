@@ -43,23 +43,47 @@ Le sirve a quien usa el programa porque mantiene el estado del estacionamiento c
 Tu receta en pseudocódigo, escrita antes de programar.
 
 ```
-[Inserta aquí tu respuesta]
+[|registrarSalida(est):
+    codigo = pedir al usuario el código del lote
+    cajon = buscarCajonPorCodigo(est, codigo)      // módulo 4
+
+    si cajon es nullptr:
+        imprimir "Salida rechazada: código inválido o lote inexistente"
+        devolver nullptr
+
+    si cajon->ocupado es falso:
+        imprimir "Salida rechazada: el lote está libre"
+        devolver nullptr
+
+    liberarCajon(cajon)                            // cajon->ocupado = falso
+    mostrarSalidaRegistrada(cajon)                 // confirma la salida
+    devolver cajon
+
+liberarCajon(cajon):
+    cajon->ocupado = falso                         // no borra otros datos
+
+mostrarSalidaRegistrada(cajon):
+    imprimir "Salida registrada."
+    imprimir "Lote liberado: " + cajon->codigoLote]
 ```
 
 **¿Probaste tu receta a mano con los datos del escenario? ¿Qué corregiste?**
 
-[Inserta aquí tu respuesta]
+[Sí. La probé a mano con tres casos: un código válido de un lote ocupado, un código que no existe y un código de un lote libre. En el primero la receta liberaba el cajón y devolvía el apuntador; en el segundo, el módulo 4 devolvía `nullptr` y se rechazaba; en el tercero, el cajón existía pero `ocupado` era falso y se rechazaba con su propio mensaje.
+
+Al probarla corregí que, en mi primera versión, al liberar el cajón pensaba borrar todos sus datos. Me di cuenta de que entonces la característica única no podría saber la hora de entrada ni el tipo de vehículo, así que cambié `liberarCajon` para modificar únicamente `ocupado`. También separé el mensaje de confirmación en su propia función para mantener `registrarSalida` más corta y legible.
+]
 
 ## 5. Reflexión del semestre
 
 **¿Qué aprendiste en este proyecto?**
 
-[Inserta aquí tu respuesta]
+Aprendí a trabajar con apuntadores de forma práctica: entender que `nullptr` significa "no se encontró nada" y que modificar un cajón a través de su apuntador cambia el dato original, no una copia. También aprendí a dividir un programa en módulos que se comunican por medio de lo que devuelven las funciones, y a validar datos antes de actuar sobre ellos. Por último, aprendí que escribir la receta en pseudocódigo antes de programar ayuda a detectar errores de lógica desde el principio.
 
 **De todo lo que aprendiste en el semestre, ¿qué crees que te va a servir más en tu carrera y por qué?**
 
-[Inserta aquí tu respuesta]
+Creo que lo que más me va a servir es pensar en problemas paso a paso (receta antes del código) y programar de forma modular. En Mecatrónica voy a combinar sensores, actuadores y software, y todo eso se organiza mejor cuando cada parte hace una sola tarea y tiene entradas y salidas claras, como las funciones de este proyecto. Además, el manejo de estados (libre u ocupado, igual que en una máquina de estados) se parece mucho a lo que necesitaré para controlar robots y sistemas automáticos.
 
 **¿Qué cambiarías de tu forma de trabajar para el siguiente semestre?**
 
-[Inserta aquí tu respuesta]
+Empezaría los proyectos con más anticipación y probaría cada módulo de forma independiente desde que lo escribo, en lugar de esperar a integrarlo con el resto del equipo. También mantendría el código mejor ordenado y con sangría consistente, y me coordinaría antes con mis compañeros para acordar qué devuelve y qué recibe cada función, de modo que la integración final tenga menos problemas.
