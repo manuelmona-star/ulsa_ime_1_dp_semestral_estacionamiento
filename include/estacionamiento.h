@@ -20,7 +20,7 @@ const int NUM_TIPOS = 3;
 const int MAX_CAJONES = 3;
 const int DIGITOS_LOTE = 2;
 const int TAM_TEXTO_HORA = 9;
-
+// Tamaño máximo del texto de una hora: "HH:MM:SS" más el carácter final.
 struct TipoVehiculo {
     std::string nombre;
     int capacidad = 0;
@@ -37,13 +37,14 @@ struct Estacionamiento {
     TipoVehiculo tipos[NUM_TIPOS];          // Catalogo de tipos
     Cajon cajones[NUM_TIPOS][MAX_CAJONES];  // Fila: tipo. Columna: cajon - 1
 
-   // Datos durante la ejecucion
+   // Datos acumulados por la característica única del módulo 6.
     int salidasRegistradas = 0;          // Las salidas registradas
     double totalSegundos = 0.0;          // Suma de estancias, para el promedio
     double estanciaMasLarga = 0.0;       // La estancia mas larga...
     std::string loteEstanciaMasLarga;    // y el lote donde ocurrio
 };
 
+// Esta tabla define el nombre y la capacidad de cada fila de cajones.
 const TipoVehiculo CATALOGO_INICIAL[NUM_TIPOS] = {
     {"SUV", 2},
     {"SEDAN", 2},
