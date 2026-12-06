@@ -38,8 +38,8 @@ struct TipoVehiculo {
 struct Cajon {
     bool ocupado = false;
     std::string codigoLote;
-    time_t horaEntrada = 0; // Hora real en que entro el vehiculo.
-    time_t horaSalida = 0;// Hora en que salio el vehiculo.
+    time_t horaEntrada = 0; // Hora en la que entro el vehiculo.
+    time_t horaSalida = 0; // Hora en que salio el vehiculo.
 };
 
 // Todos los datos del programa. Se declara una sola variable de este
@@ -48,9 +48,11 @@ struct Estacionamiento {
     TipoVehiculo tipos[NUM_TIPOS];          // Catalogo de tipos
     Cajon cajones[NUM_TIPOS][MAX_CAJONES];  // Fila: tipo. Columna: cajon - 1
 
-    // PISTA: ¿hay datos que pertenecen a todo el estacionamiento y no a un
-    //        solo cajon? Por ejemplo, un numero que avanza con cada ticket,
-    //        o datos que se acumulan durante toda la ejecucion.
+   // Datos durante la ejecucion
+    int salidasRegistradas = 0;          // Las salidas registradas
+    double totalSegundos = 0.0;          // Suma de estancias, para el promedio
+    double estanciaMasLarga = 0.0;       // La estancia mas larga...
+    std::string loteEstanciaMasLarga;    // y el lote donde ocurrio
 };
 
 // ---------- Catalogo inicial ----------
