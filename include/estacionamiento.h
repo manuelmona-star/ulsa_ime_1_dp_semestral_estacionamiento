@@ -73,3 +73,10 @@ const TipoVehiculo CATALOGO_INICIAL[NUM_TIPOS] = {
 
 // ---------- Funciones comunes (equipo) ----------
 // Escriban aqui las funciones que varios modulos comparten.
+
+// std::string aMayusculas(const std::string& texto);
+// TipoVehiculo* buscarTipo(Estacionamiento& est, const std::string& nombre);
+// int obtenerFila(const Estacionamiento& est, const TipoVehiculo* tipo);
+// std::string generarCodigoLote(const Estacionamiento& est, int fila, int columna);
+// Cajon* buscarCajonPorCodigo(Estacionamiento& est, const std::string& codigo);
+```
