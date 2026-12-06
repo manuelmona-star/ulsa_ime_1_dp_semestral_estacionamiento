@@ -2,14 +2,7 @@
 
 // =====================================================
 // MODULO 6: CARACTERISTICA UNICA
-// Responsable: [nombre y matricula, o "Todo el equipo" en equipos de 5]
-//
-// Cada equipo implementa solo su caracteristica (seccion 2.5 de
-// PROYECTO.md). Borren las guias de los demas equipos y dejen la suya.
-//
-// Regla: esta caracteristica no modifica los modulos 1 a 5. Se conecta
-// desde main.cpp, en los puntos marcados con "CONEXION".
-// Estructura obligatoria: recibe al menos un dato por apuntador.
+// Responsable: [Alan Rodrigo Guardiola Martinez](26141)
 // =====================================================
 
 #include <iostream>
