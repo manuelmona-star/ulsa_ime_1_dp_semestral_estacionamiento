@@ -2,7 +2,7 @@
 
 // =====================================================
 // MODULO 2: REGISTRO DE ENTRADA
-// Responsable: [nombre y matricula]
+// Responsable: Romeo (26212)
 //
 // Que hace:
 //   - Pide el tipo de vehiculo y lo valida con el catalogo (modulo 1).
