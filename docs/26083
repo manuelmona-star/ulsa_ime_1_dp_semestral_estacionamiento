@@ -1,0 +1,83 @@
+# Documentación del módulo
+
+<!--
+Esta es una plantilla. NO la modifiques.
+Cópiala a docs/<matrícula>/modulo.md (por ejemplo, docs/123456/modulo.md)
+y llena tu copia. En equipos de cinco, el módulo 6 usa docs/modulo_6/modulo.md.
+-->
+
+## 1. Autor
+
+**Nombre:** [Luis Enrique Ruvalcaba Alvarez]  
+**Matrícula:** [26083]  
+**Módulo:** [4]  
+**Archivo de código:** [codigos_lote.h]
+
+## 2. Propósito
+
+Mi módulo traduce entre dos formas de identificar un lote del estacionamiento: la posición en la matriz (fila y columna) y el código de texto que ve el usuario (por ejemplo "SUV-01"). Con `generarCodigoLote` se arma el código a partir de la fila y la columna, y con `buscarCajonPorCodigo` se toma el código que teclea el usuario y se devuelve el cajon que le corresponde.
+
+Al usuario le sirve porque puede referirse a un lote con un nombre legible en vez de manejar índices. Además, los módulos 2 y 3 dependen de mis funciones para mostrar los códigos y para localizar el cajon que el usuario eligió.
+
+## 3. Entradas y salidas
+
+**generarCodigoLote**
+- Recibe: el estacionamiento (`const Estacionamiento&`), la fila y la columna (enteros).
+- Devuelve: un `std::string` con el código (ej. "SUV-01"), o una cadena vacía `""` si la fila o la columna no existen o la columna excede la capacidad de ese tipo.
+
+**buscarCajonPorCodigo**
+- Recibe: el estacionamiento (por referencia, porque devuelve un apuntador modificable) y el código que tecleó el usuario (`const std::string&`).
+- Devuelve: un `Cajon*` que apunta al cajon correspondiente en la matriz, o `nullptr` si el código no es válido.
+
+Mi módulo no lee del teclado ni imprime nada. Solo recibe datos por parámetros y devuelve resultados. Quien lee el código del teclado y muestra los mensajes de error son los otros módulos.
+
+## 4. Receta
+
+## 4. Receta
+
+
+generarCodigoLote(est, fila, columna):
+    si fila o columna estan fuera de rango, o columna >= capacidad del tipo:
+        devolver ""
+    numero <- columna + 1, como texto
+    mientras numero tenga menos de DIGITOS_LOTE caracteres:
+        agregar "0" a la izquierda
+    devolver MAYUSCULAS(nombre del tipo) + "-" + numero
+
+buscarCajonPorCodigo(est, codigo):
+    texto <- MAYUSCULAS(codigo)
+    separar texto en nombre y numeroTexto usando el guion
+    si no hay guion, o nombre vacio, o numeroTexto no tiene DIGITOS_LOTE caracteres:
+        devolver nullptr
+    si algun caracter de numeroTexto no es digito:
+        devolver nullptr
+    numero <- convertir numeroTexto a entero
+    tipo <- buscar tipo por nombre
+    si numero < 1, o tipo no existe, o numero > capacidad del tipo:
+        devolver nullptr
+    devolver direccion de cajones[fila del tipo][numero - 1]
+
+
+**¿Probaste tu receta a mano con los datos del escenario? ¿Qué corregiste?**
+
+Sí, la probé a mano con varios códigos. Con "suv-02" el resultado fue el cajon de la fila 0, columna 1, que es correcto. Con "SUV01" (sin guion), "SUV-" (sin número), "-01" (sin tipo), "MOTO-01" (tipo inexistente), "SUV-00" (número menor que 1) y "SUV-0A" (con una letra) la receta devolvió `nullptr` en todos, como debía.
+
+Lo que corregí:
+- Al principio solo validaba contra `MAX_CAJONES`, pero cada tipo tiene su propia capacidad, así que agregué la comparación con `tipo->capacidad` (y lo mismo en `generarCodigoLote`).
+- Me faltaba convertir el código a mayúsculas, por lo que "suv-02" no encontraba el tipo.
+- Me faltaba revisar que todos los caracteres fueran dígitos antes de usar `stoi`, porque con "SUV-0A" el programa fallaba.
+- Quité una llave de más que causaba un error de compilación.
+
+## 5. Reflexión del semestre
+
+**¿Qué aprendiste en este proyecto?**
+
+Aprendí a dividir un problema grande en módulos que trabajan juntos y a ponerme de acuerdo con mis compañeros sobre los nombres, parámetros y valores de retorno de las funciones antes de programar. También aprendí a manipular cadenas (`find`, `substr`, `to_string`, `stoi`), a usar apuntadores para trabajar con el dato original en lugar de una copia, y a validar todas las entradas posibles antes de usarlas. Escribir la receta antes del código me ayudó a encontrar errores desde la lógica y no hasta que el programa fallaba.
+
+**De todo lo que aprendiste en el semestre, ¿qué crees que te va a servir más en tu carrera y por qué?**
+
+Creo que lo que más me servirá es el hábito de planear antes de programar (la receta en pseudocódigo) y de validar las entradas. Los lenguajes y las herramientas cambian, pero pensar el problema con claridad y prever los casos que pueden salir mal se aplica en cualquier proyecto. También me servirá entender los apuntadores y la memoria, porque son la base de cómo funcionan muchos otros lenguajes por dentro.
+
+**¿Qué cambiarías de tu forma de trabajar para el siguiente semestre?**
+
+Empezaría antes y avanzaría un poco cada día en vez de dejar todo para el final. Probaría mi código con casos límite desde el principio, no solo con el caso normal. Y me coordinaría con mi equipo desde el inicio, para que los módulos que dependen de otros no queden bloqueados esperando.
