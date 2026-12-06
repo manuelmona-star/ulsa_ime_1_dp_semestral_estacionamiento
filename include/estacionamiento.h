@@ -79,4 +79,3 @@ const TipoVehiculo CATALOGO_INICIAL[NUM_TIPOS] = {
 // int obtenerFila(const Estacionamiento& est, const TipoVehiculo* tipo);
 // std::string generarCodigoLote(const Estacionamiento& est, int fila, int columna);
 // Cajon* buscarCajonPorCodigo(Estacionamiento& est, const std::string& codigo);
-```
