@@ -17,7 +17,7 @@
 | 3 | [26221] | [Juan Antonio rdz] | [juanrodriguezz-beep] | Registro de salida |
 | 4 | [26083] | [Enrique Ruvalcaba] | [LuisRuvalcaba18] | Códigos de lote |
 | 5 | [26102] | [Emiliano Ferrer] | [emilianoferrer-eng!] | Mapa del estacionamiento |
-| 6 | [Inserta aquí tu respuesta] | [Alan Guardiola] | [AlanG2436] | Característica única |
+| 6 | [26141] | [Alan Guardiola] | [AlanG2436] | Característica única |
 
 > **Nota:** en los equipos de 5 integrantes, todos contribuyen al módulo 6. En esa fila escriban "Todo el equipo".
 
