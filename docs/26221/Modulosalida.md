@@ -26,7 +26,17 @@ Le sirve a quien usa el programa porque mantiene el estado del estacionamiento c
 
 ¿Qué recibe tu módulo (parámetros y datos del teclado) y qué produce (lo que imprime o devuelve)?
 
-[Inserta aquí tu respuesta]
+[**Entradas:**
+- Parámetro: `Estacionamiento& est`, el estacionamiento completo, recibido por referencia para poder modificarlo.
+- Teclado: el código del lote (cadena de texto), leído con `leerCadena("Codigo del lote: ")`.
+
+**Salidas:**
+- Impresión en pantalla:
+  - Si la salida es válida: `Salida registrada.` y `Lote liberado: <código>`.
+  - Si el código es inválido o el lote no existe: `Salida rechazada: el codigo X no es valido o el lote no existe.`
+  - Si el lote está libre: `Salida rechazada: el lote X esta libre.`
+- Valor devuelto: un apuntador `Cajon*` al cajón liberado, o `nullptr` si la salida fue rechazada. Así `main.cpp` puede conectar la característica única (por ejemplo, calcular el tiempo o imprimir un ticket) solo cuando hubo una salida real.
+- Efecto en los datos: el campo `ocupado` del cajón cambia a `false`. El código del lote y la hora de entrada se conservan.]
 
 ## 4. Receta
 
