@@ -46,3 +46,19 @@
 //        tipo era?
 //
 // ---------- Escribe aqui tus funciones ----------
+// Libera un cajon a traves de su apuntador.
+// Solo cambia "ocupado": el codigo del lote y la hora de entrada se
+// conservan para que la caracteristica unica pueda usarlos despues.
+//
+// Recibe: apuntador al cajon que se va a liberar.
+// Devuelve: nada.
+inline void liberarCajon(Cajon* cajon) {
+    cajon->ocupado = false;
+}
+
+inline void mostrarSalidaRegistrada(const Cajon* cajon) {
+    std::cout << "Salida registrada.\n";
+    std::cout << "Lote liberado: " << cajon->codigoLote << "\n";
+}
+
+
