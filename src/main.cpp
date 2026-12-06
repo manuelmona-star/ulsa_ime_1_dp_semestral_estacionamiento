@@ -34,3 +34,15 @@ bool catalogoEsValido(const Estacionamiento& est) {
 
     return valido;
 }
+const int OPCION_ENTRADA = 1;
+const int OPCION_SALIDA = 2;
+const int OPCION_MAPA = 3;
+const int OPCION_SALIR = 4;
+
+void mostrarMenu() {
+    std::cout << "\n";
+    std::cout << OPCION_ENTRADA << ". Registrar entrada\n";
+    std::cout << OPCION_SALIDA << ". Registrar salida\n";
+    std::cout << OPCION_MAPA << ". Mostrar mapa\n";
+    std::cout << OPCION_SALIR << ". Salir\n";
+}
