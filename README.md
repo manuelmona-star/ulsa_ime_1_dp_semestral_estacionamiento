@@ -468,11 +468,11 @@ FIN
 
 ## 11. Exposición
 
-**Presentación del tema académico:** [completar: enlace al archivo en la carpeta `demo/`]
+**Presentación del tema académico:** [demo/tema_academico_equipo3.pptx](demo/tema_academico_equipo3.pptx) (plan B en PDF: [demo/tema_academico_equipo3.pdf](demo/tema_academico_equipo3.pdf))
 
 **¿Quién presenta cada parte?**
 
 | Parte | Integrante |
 | --- | --- |
-| Tema académico | [completar] |
-| Demostración | [completar] |
+| Tema académico | Manuel Mona Perez y Alan Rodrigo Guardiola Martinez |
+| Demostración | Luis Enrique Ruvalcaba Alvarez
