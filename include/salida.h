@@ -61,4 +61,14 @@ inline void mostrarSalidaRegistrada(const Cajon* cajon) {
     std::cout << "Lote liberado: " << cajon->codigoLote << "\n";
 }
 
+inline Cajon* registrarSalida(Estacionamiento& est) {
+    std::string codigo = leerCadena("Codigo del lote: ");
+
+    // Rechazo 1: formato incorrecto o lote que no existe (mismo mensaje).
+    Cajon* cajon = buscarCajonPorCodigo(est, codigo);
+    if (cajon == nullptr) {
+        std::cout << "Salida rechazada: el codigo " << aMayusculas(codigo)
+                  << " no es valido o el lote no existe.\n";
+        return nullptr;
+    }
 
