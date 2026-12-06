@@ -15,12 +15,7 @@
 // =====================================================
 
 #include <string>
-
-// ---------- Constantes compartidas ----------
-// Una constante no es una variable global: su valor nunca cambia.
-
-// Cantidad de tipos de vehiculo del catalogo.
-// Tambien es la cantidad de filas de la matriz de cajones.
+#include <ctime>
 const int NUM_TIPOS = 3;
 
 // Cantidad maxima de cajones que puede tener una zona.
@@ -43,10 +38,8 @@ struct TipoVehiculo {
 struct Cajon {
     bool ocupado = false;
     std::string codigoLote;
-
-    // PISTA: mientras un vehiculo esta dentro, ¿que necesitas recordar de el?
-    // PISTA: si una funcion recibe un apuntador a un Cajon, ¿como sabra
-    //        cual es su codigo de lote (por ejemplo, "SUV-01")?
+    time_t horaEntrada = 0; // Hora real en que entro el vehiculo.
+    time_t horaSalida = 0;// Hora en que salio el vehiculo.
 };
 
 // Todos los datos del programa. Se declara una sola variable de este
