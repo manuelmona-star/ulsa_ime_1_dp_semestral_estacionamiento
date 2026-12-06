@@ -22,6 +22,7 @@ const int NUM_TIPOS = 3;
 // Es la cantidad de columnas de la matriz de cajones.
 // Ninguna capacidad del catalogo puede ser mayor que este valor.
 const int MAX_CAJONES = 3;
+const int DIGITOS_LOTE = 2;
 
 // ---------- Registros (equipo) ----------
 

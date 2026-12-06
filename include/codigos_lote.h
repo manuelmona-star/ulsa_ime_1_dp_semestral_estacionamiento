@@ -22,6 +22,7 @@
 
 #include "utilerias.h"
 #include "estacionamiento.h"
+#include "catalogo.h"
 
 // ---------- Antes de programar, responde en tu receta ----------
 //
@@ -70,8 +71,7 @@ inline std::string generarCodigoLote(
     std::string nombre = est.tipos[fila].nombre;
    
     std::string numero = std::to_string(columna + 1);
-
-    if (numero.size() < 2) {
+  while (static_cast<int>(numero.size()) < DIGITOS_LOTE) {
         numero = "0" + numero;
     }
 
@@ -92,8 +92,8 @@ inline Cajon* buscarCajonPorCodigo(
    
     std::string nombre = texto.substr(0, guion);
     std::string numeroTexto = texto.substr(guion + 1);
-   
-    if (nombre.empty() || numeroTexto.size() != 2) {
+     if (nombre.empty() ||
+        static_cast<int>(numeroTexto.size()) != DIGITOS_LOTE) { {
         return nullptr;
     }
 
@@ -116,7 +116,7 @@ inline Cajon* buscarCajonPorCodigo(
         return nullptr;
     }
     
-    int fila = static_cast<int>(tipo - est.tipos);
+     int fila = obtenerFila(est, tipo);
     
     if (numero > tipo->capacidad || numero > MAX_CAJONES) {
         return nullptr;
