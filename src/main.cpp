@@ -71,3 +71,42 @@ void atenderEntrada(Estacionamiento& est) {
         registrarHoraEntrada(cajon);
     }
 }
+
+int main() {
+    // Todos los datos del programa viven en esta variable.
+    Estacionamiento est;
+
+    inicializarCatalogo(est);
+    if (!catalogoEsValido(est)) {
+        std::cout << "Error: el catalogo no es valido.\n";
+        return 1;
+    }
+
+    int opcion = 0;
+
+    // El menu se repite hasta elegir "Salir".
+    do {
+        mostrarMenu();
+        opcion = leerEntero("Opcion: ");
+
+        switch (opcion) {
+            case OPCION_ENTRADA:
+                atenderEntrada(est);
+                break;
+            case OPCION_SALIDA:
+                atenderSalida(est);
+                break;
+            case OPCION_MAPA:
+                mostrarMapa(est);
+                break;
+            case OPCION_SALIR:
+                terminarPrograma(est);
+                break;
+            default:
+                avisarOpcionNoValida(opcion);
+                break;
+        }
+    } while (opcion != OPCION_SALIR);
+
+    return 0;
+}
