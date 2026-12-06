@@ -46,3 +46,38 @@
 //        tipo era?
 //
 // ---------- Escribe aqui tus funciones ----------
+// Libera un cajon a traves de su apuntador.
+// Solo cambia "ocupado": el codigo del lote y la hora de entrada se
+// conservan para que la caracteristica unica pueda usarlos despues.
+//
+// Recibe: apuntador al cajon que se va a liberar.
+// Devuelve: nada.
+inline void liberarCajon(Cajon* cajon) {
+    cajon->ocupado = false;
+}
+
+inline void mostrarSalidaRegistrada(const Cajon* cajon) {
+    std::cout << "Salida registrada.\n";
+    std::cout << "Lote liberado: " << cajon->codigoLote << "\n";
+}
+
+inline Cajon* registrarSalida(Estacionamiento& est) {
+    std::string codigo = leerCadena("Codigo del lote: ");
+
+    Cajon* cajon = buscarCajonPorCodigo(est, codigo);
+    if (cajon == nullptr) {
+        std::cout << "Salida rechazada: el codigo " << aMayusculas(codigo)
+                  << " no es valido o el lote no existe.\n";
+        return nullptr;
+    }
+
+    if (!cajon->ocupado) {
+        std::cout << "Salida rechazada: el lote " << aMayusculas(codigo)
+                  << " esta libre.\n";
+        return nullptr;
+    }
+  liberarCajon(cajon);
+    mostrarSalidaRegistrada(cajon);
+
+    return cajon;
+}
