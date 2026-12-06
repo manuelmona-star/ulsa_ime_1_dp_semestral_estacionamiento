@@ -17,7 +17,10 @@ y llena tu copia. En equipos de cinco, el módulo 6 usa docs/modulo_6/modulo.md.
 
 ¿Qué hace tu módulo y para qué le sirve a quien usa el programa?
 
-[Inserta aquí tu respuesta]
+[i módulo registra la salida de un vehículo del estacionamiento. Le pide al usuario el código del lote, localiza el cajón que le corresponde y, si el lote realmente está ocupado, lo libera y confirma la salida en pantalla.
+
+Le sirve a quien usa el programa porque mantiene el estado del estacionamiento correcto: un cajón que queda libre puede volver a ocuparse en una nueva entrada. Además rechaza con un mensaje claro los códigos mal escritos, los lotes que no existen y los lotes que ya estaban libres, para que no se registren salidas falsas.
+]
 
 ## 3. Entradas y salidas
 
