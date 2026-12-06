@@ -93,7 +93,7 @@ inline Cajon* buscarCajonPorCodigo(
     std::string nombre = texto.substr(0, guion);
     std::string numeroTexto = texto.substr(guion + 1);
      if (nombre.empty() ||
-        static_cast<int>(numeroTexto.size()) != DIGITOS_LOTE) { {
+        static_cast<int>(numeroTexto.size()) != DIGITOS_LOTE) {
         return nullptr;
     }
 
