@@ -23,7 +23,9 @@ const int NUM_TIPOS = 3;
 // Ninguna capacidad del catalogo puede ser mayor que este valor.
 const int MAX_CAJONES = 3;
 const int DIGITOS_LOTE = 2;
-
+//Tamano del texto de una hora "HH:MM:SS": 8 caracteres mas el fin de
+// texto. Lo usa la caracteristica unica (tiempo de estancia).
+const int TAM_TEXTO_HORA = 9;
 // ---------- Registros (equipo) ----------
 
 // Un tipo de vehiculo del catalogo, con la capacidad de su zona.
@@ -39,8 +41,8 @@ struct TipoVehiculo {
 struct Cajon {
     bool ocupado = false;
     std::string codigoLote;
-    time_t horaEntrada = 0; // Hora en la que entro el vehiculo.
-    time_t horaSalida = 0; // Hora en que salio el vehiculo.
+    std::time_t horaEntrada = 0; // Hora en la que entro el vehiculo.
+    std::time_t horaSalida = 0; // Hora en que salio el vehiculo.
 };
 
 // Todos los datos del programa. Se declara una sola variable de este
