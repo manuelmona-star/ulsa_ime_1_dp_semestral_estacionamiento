@@ -69,12 +69,13 @@ inline TipoVehiculo* buscarTipo(
 
     return nullptr;
 }
-
-// Muestra los tipos de vehiculos disponibles.
 inline void mostrarTiposValidos(const Estacionamiento& est) {
     std::cout << "\nTipos de vehiculos validos:\n";
 
     for (int i = 0; i < NUM_TIPOS; i++) {
         std::cout << "- " << est.tipos[i].nombre << "\n";
     }
+}
+inline int obtenerFila(const Estacionamiento& est, const TipoVehiculo* tipo) {
+    return static_cast<int>(tipo - est.tipos);
 }
