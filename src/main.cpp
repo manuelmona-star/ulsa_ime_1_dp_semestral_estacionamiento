@@ -80,3 +80,6 @@ void atenderSalida(Estacionamiento& est) {
         registrarHoraSalida(est, cajon);
     }
 }
+void terminarPrograma(const Estacionamiento& est) {
+    mostrarResumenEstancias(est);
+    std::cout << "Fin del programa.\n";
