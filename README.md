@@ -12,12 +12,12 @@
 
 | Módulo | Matrícula | Nombre | Usuario de GitHub | Tema |
 | --- | --- | --- | --- | --- |
-| 1 | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | Catálogo de tipos |
-| 2 | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | Registro de entrada |
-| 3 | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | Registro de salida |
-| 4 | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | Códigos de lote |
-| 5 | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | Mapa del estacionamiento |
-| 6 | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | [Inserta aquí tu respuesta] | Característica única |
+| 1 | [26334] | [Manuel Mona P] | [manuelmona-star] | Catálogo de tipos |
+| 2 | [26212] | [Romeo Ramos] | [romeoramos-ctrl] | Registro de entrada |
+| 3 | [26221] | [Juan Antonio rdz] | [juanrodriguezz-beep] | Registro de salida |
+| 4 | [26083] | [Enrique Ruvalcaba] | [LuisRuvalcaba18] | Códigos de lote |
+| 5 | [26102] | [Emiliano Ferrer] | [emilianoferrer-eng!] | Mapa del estacionamiento |
+| 6 | [Inserta aquí tu respuesta] | [Alan Guardiola] | [AlanG2436] | Característica única |
 
 > **Nota:** en los equipos de 5 integrantes, todos contribuyen al módulo 6. En esa fila escriban "Todo el equipo".
 

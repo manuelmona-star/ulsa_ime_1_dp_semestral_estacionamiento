@@ -72,3 +72,11 @@ c) Cambia     if (nombre.empty() || numeroTexto.size() != 2) { por:
 d) Cambia     int fila = static_cast<int>(tipo - est.tipos); por:
 
     int fila = obtenerFila(est, tipo);
+  
+void atenderSalida(Estacionamiento& est) {
+    Cajon* cajon = registrarSalida(est);
+    if (cajon != nullptr) {
+        // CONEXION 2: despues de una salida aceptada (modulo 6).
+        registrarHoraSalida(est, cajon);
+    }
+}

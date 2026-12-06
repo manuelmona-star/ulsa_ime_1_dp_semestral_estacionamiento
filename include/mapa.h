@@ -40,3 +40,52 @@
 //     std::cout << std::right << std::setw(3) << 1;
 //
 // ---------- Escribe aqui tus funciones ----------
+const int ANCHO_COLUMNA_TIPO = 12;   
+const int ANCHO_COLUMNA_CAJON = 3;  
+
+const char SIMBOLO_OCUPADO = 'X';
+const char SIMBOLO_LIBRE = '.';
+const char SIMBOLO_NO_EXISTE = '-';
+
+inline char simboloCajon(const Estacionamiento& est, int fila, int columna) {
+    if (columna >= est.tipos[fila].capacidad) {
+        return SIMBOLO_NO_EXISTE;
+    }
+    if (est.cajones[fila][columna].ocupado) {
+        return SIMBOLO_OCUPADO;
+    }
+    return SIMBOLO_LIBRE;
+}
+
+
+inline void mostrarEncabezadoMapa() {
+    std::cout << "--- MAPA DEL ESTACIONAMIENTO ---\n";
+    std::cout << std::left << std::setw(ANCHO_COLUMNA_TIPO) << "TIPO";
+
+    for (int columna = 0; columna < MAX_CAJONES; columna++) {
+        std::cout << std::right << std::setw(ANCHO_COLUMNA_CAJON)
+                  << columna + 1;
+    }
+    std::cout << "\n";
+}
+
+
+inline void mostrarMapa(const Estacionamiento& est) {
+    mostrarEncabezadoMapa();
+
+    for (int fila = 0; fila < NUM_TIPOS; fila++) {
+        std::cout << std::left << std::setw(ANCHO_COLUMNA_TIPO)
+                  << est.tipos[fila].nombre;
+
+        for (int columna = 0; columna < MAX_CAJONES; columna++) {
+            std::cout << std::right << std::setw(ANCHO_COLUMNA_CAJON)
+                      << simboloCajon(est, fila, columna);
+        }
+        std::cout << "\n";
+    }
+
+    std::cout << "\n";
+    std::cout << SIMBOLO_OCUPADO << ": ocupado   "
+              << SIMBOLO_LIBRE << ": libre   "
+              << SIMBOLO_NO_EXISTE << ": no existe\n";
+}
